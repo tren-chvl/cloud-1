@@ -1,0 +1,10 @@
+---
+- name: Deploiement Cloud-1
+  hosts: cloud
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Verifier que le playbook fonctionne
+      ansible.builtin.debug:
+        msg: "Le playbook Cloud-1 fonctionne !"
