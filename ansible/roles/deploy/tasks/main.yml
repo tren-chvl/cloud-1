@@ -1,0 +1,52 @@
+
+---
+- name: Creer le dossier du projet Cloud-1
+  ansible.builtin.file:
+    path: "{{ project_path }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Creer les dossiers Docker
+  ansible.builtin.file:
+    path: "{{ project_path }}/docker/{{ item }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+  loop:
+    - nginx
+    - wordpress
+    - mariadb
+
+- name: Copier le fichier Docker Compose
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/docker-compose.yml"
+    dest: "{{ project_path }}/docker-compose.yml"
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: Copier la configuration NGINX
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/docker/nginx/default.conf"
+    dest: "{{ project_path }}/docker/nginx/default.conf"
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: Generer le fichier .env securise
+  ansible.builtin.template:
+    src: .env.j2
+    dest: "{{ project_path }}/.env"
+    owner: root
+    group: root
+    mode: '0600'
+  no_log: true
+
+- name: Lancer les services Docker Compose
+  community.docker.docker_compose_v2:
+    project_src: "{{ project_path }}"
+    state: present
+

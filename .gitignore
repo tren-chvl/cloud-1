@@ -1,1 +1,32 @@
+
+# Secrets et fichiers d'environnement
 .env
+.env.*
+!.env.example
+**/vault.yml
+**/vault.yaml
+
+# Clés privées SSH
+*.pem
+id_rsa
+id_ed25519
+id_ecdsa
+*.key
+
+# Fichiers temporaires Ansible
+*.retry
+*.log
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Fichiers système et éditeurs
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+
